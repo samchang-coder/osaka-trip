@@ -35,10 +35,10 @@ h1,h2,h3{font-family:"Noto Serif TC",serif;margin:0;text-wrap:balance}
 .nav button{pointer-events:auto;width:44px;height:44px;border-radius:50%;border:1px solid var(--line);background:rgba(11,10,8,.7);color:var(--ink);font-size:22px;cursor:pointer;backdrop-filter:blur(6px)}
 .nav button:focus-visible{outline:2px solid var(--glow)}
 /* 封面式卡片 */
-.art{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;background:#1a1612}
+.art{position:absolute;inset:0 0 auto;width:100%;height:70%;object-fit:cover;background:#1a1612}
 .s:has(.art)::before{content:"";position:absolute;inset:0 0 auto;height:120px;z-index:1;background:linear-gradient(180deg,rgba(11,10,8,.6),rgba(11,10,8,0));pointer-events:none}
 .credit{position:absolute;z-index:2;top:calc(env(safe-area-inset-top) + 22px);right:14px;font-size:11px;color:rgba(243,236,224,.7);text-decoration:none;background:rgba(11,10,8,.45);padding:2px 8px;border-radius:99px}
-.shade{position:absolute;inset:0;z-index:1;background:linear-gradient(180deg,rgba(11,10,8,0) 38%,rgba(11,10,8,.75) 64%,#0b0a08 86%)}
+.shade{position:absolute;inset:0;z-index:1;background:linear-gradient(180deg,rgba(11,10,8,0) 42%,rgba(11,10,8,.7) 58%,#0b0a08 70%)}
 .cap{position:absolute;z-index:2;left:0;right:0;bottom:0;padding:0 max(6vw,22px) calc(env(safe-area-inset-bottom) + 86px);max-width:620px;margin:auto}
 .lab{font-size:13px;color:var(--glow);letter-spacing:.06em;margin-bottom:10px}
 .cap h2{font-size:clamp(34px,9vw,52px);line-height:1.08;font-weight:900}
@@ -244,7 +244,7 @@ deck.addEventListener('click',e=>{
 addEventListener('keydown',e=>{if(e.key==='ArrowRight')go(cur+1);if(e.key==='ArrowLeft')go(cur-1)});
 addEventListener('resize',()=>deck.scrollTo({left:cur*deck.clientWidth,behavior:'auto'}));
 const m=/^#p(\d+)$/.exec(location.hash);
-if(m){cur=+m[1]-1;requestAnimationFrame(()=>deck.scrollTo({left:cur*deck.clientWidth,behavior:'auto'}))}
+if(m){cur=+m[1]-1;deck.style.scrollBehavior='auto';deck.scrollLeft=cur*deck.clientWidth;deck.style.scrollBehavior=''}
 upd();
 }
 </script>
