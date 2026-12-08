@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <meta name="theme-color" content="#0b0a08">
 <title>大阪 小旅行</title>
-<meta name="claude:search" content="一份 12/11 到 12/15 大阪與京都五天行程的故事式網頁，像手機限時動態一樣左右翻頁。每天一張插畫封面，接著是時間軸、地鐵與巴士搭乘方式，以及 Google 地圖導航連結。深色夜景配暖色燈光，風格像旅遊雜誌的圖文頁。">
+<meta name="claude:search" content="一份 12/11 到 12/15 大阪與京都五天行程的故事式網頁，像手機限時動態一樣左右翻頁。每天一張景點實景照片封面，接著是時間軸、地鐵與巴士搭乘方式，以及 Google 地圖導航連結。深色夜景配暖色燈光，風格像旅遊雜誌的圖文頁。">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Noto+Serif+TC:wght@600;900&family=Noto+Sans+TC:wght@400;500;700&display=swap" rel="stylesheet">
 <style>
@@ -35,9 +35,11 @@ h1,h2,h3{font-family:"Noto Serif TC",serif;margin:0;text-wrap:balance}
 .nav button{pointer-events:auto;width:44px;height:44px;border-radius:50%;border:1px solid var(--line);background:rgba(11,10,8,.7);color:var(--ink);font-size:22px;cursor:pointer;backdrop-filter:blur(6px)}
 .nav button:focus-visible{outline:2px solid var(--glow)}
 /* 封面式卡片 */
-.art{position:absolute;inset:0;width:100%;height:100%}
-.shade{position:absolute;inset:0;background:linear-gradient(180deg,rgba(11,10,8,0) 38%,rgba(11,10,8,.75) 64%,#0b0a08 86%)}
-.cap{position:absolute;left:0;right:0;bottom:0;padding:0 max(6vw,22px) calc(env(safe-area-inset-bottom) + 86px);max-width:620px;margin:auto}
+.art{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;background:#1a1612}
+.s:has(.art)::before{content:"";position:absolute;inset:0 0 auto;height:120px;z-index:1;background:linear-gradient(180deg,rgba(11,10,8,.6),rgba(11,10,8,0));pointer-events:none}
+.credit{position:absolute;z-index:2;top:calc(env(safe-area-inset-top) + 22px);right:14px;font-size:11px;color:rgba(243,236,224,.7);text-decoration:none;background:rgba(11,10,8,.45);padding:2px 8px;border-radius:99px}
+.shade{position:absolute;inset:0;z-index:1;background:linear-gradient(180deg,rgba(11,10,8,0) 38%,rgba(11,10,8,.75) 64%,#0b0a08 86%)}
+.cap{position:absolute;z-index:2;left:0;right:0;bottom:0;padding:0 max(6vw,22px) calc(env(safe-area-inset-bottom) + 86px);max-width:620px;margin:auto}
 .lab{font-size:13px;color:var(--glow);letter-spacing:.06em;margin-bottom:10px}
 .cap h2{font-size:clamp(34px,9vw,52px);line-height:1.08;font-weight:900}
 .cap p{color:#d9d0c1;margin:14px 0 0;max-width:30em}
@@ -86,36 +88,7 @@ h1,h2,h3{font-family:"Noto Serif TC",serif;margin:0;text-wrap:balance}
 
 <!-- 封面 -->
 <section class="s hero" aria-label="封面">
-<svg class="art" viewBox="0 0 400 700" preserveAspectRatio="xMidYMid slice" aria-hidden="true">
-<defs>
-<linearGradient id="sky" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#0d1630"/><stop offset=".55" stop-color="#2a1f3a"/><stop offset=".8" stop-color="#5a2f2a"/></linearGradient>
-<radialGradient id="moon"><stop offset="0" stop-color="#fff6e2"/><stop offset=".6" stop-color="#f6e2b8"/><stop offset="1" stop-color="#f6e2b8" stop-opacity="0"/></radialGradient>
-<g id="st"><circle r="1.3" fill="#fff"/></g>
-<g id="lt"><circle r="2.2" fill="#f6c56b"/><circle r="6" fill="#f6c56b" opacity=".18"/></g>
-</defs>
-<rect width="400" height="700" fill="url(#sky)"/>
-<circle cx="300" cy="120" r="70" fill="url(#moon)" opacity=".5"/><circle cx="300" cy="120" r="26" fill="#fbf0d6"/>
-<g class="tw"><use href="#st" x="40" y="60"/><use href="#st" x="120" y="110"/><use href="#st" x="200" y="50"/><use href="#st" x="80" y="200"/><use href="#st" x="360" y="230"/><use href="#st" x="240" y="180"/></g>
-<!-- 遠山 -->
-<path d="M0 360 L60 320 L130 345 L210 300 L290 335 L360 310 L400 325 V460 H0Z" fill="#241a2c"/>
-<!-- 城郭 -->
-<g transform="translate(250 300)">
-<rect x="-6" y="80" width="92" height="40" fill="#1a1420"/>
-<path d="M-14 82 H94 L80 70 H0Z" fill="#2c2233"/><rect x="6" y="50" width="68" height="20" fill="#1e1726"/>
-<path d="M-4 52 H84 L70 40 H10Z" fill="#33283b"/><rect x="18" y="24" width="44" height="16" fill="#1e1726"/>
-<path d="M8 26 H72 L60 12 H20Z" fill="#3a2e43"/><rect x="30" y="2" width="20" height="10" fill="#e8c46a"/>
-<rect x="14" y="56" width="6" height="8" fill="#f6c56b"/><rect x="60" y="56" width="6" height="8" fill="#f6c56b"/><rect x="36" y="28" width="8" height="8" fill="#f6c56b"/>
-</g>
-<!-- 天際線 -->
-<path d="M0 470 V420 H30 V395 H55 V430 H80 V370 H110 V440 H140 V400 H165 V350 H185 V330 H195 V350 H210 V420 H240 V445 H260 V410 H290 V455 H320 V390 H350 V430 H380 V405 H400 V700 H0Z" fill="#120f14"/>
-<g fill="#f6c56b" opacity=".85"><rect x="86" y="382" width="4" height="5"/><rect x="96" y="398" width="4" height="5"/><rect x="171" y="362" width="4" height="5"/><rect x="171" y="380" width="4" height="5"/><rect x="326" y="402" width="4" height="5"/><rect x="336" y="418" width="4" height="5"/><rect x="40" y="404" width="4" height="5"/><rect x="146" y="412" width="4" height="5"/></g>
-<!-- 聖誕燈串 -->
-<path d="M0 500 Q100 530 200 505 T400 510" fill="none" stroke="#3a2e2a" stroke-width="1.2"/>
-<g class="tw"><use href="#lt" x="30" y="510"/><use href="#lt" x="90" y="521"/><use href="#lt" x="150" y="516"/><use href="#lt" x="210" y="504"/><use href="#lt" x="270" y="502"/><use href="#lt" x="330" y="510"/><use href="#lt" x="385" y="511"/></g>
-<!-- 飛機 -->
-<g transform="translate(70 150) rotate(-12)" fill="#e9dfcd"><path d="M0 0 L58 0 Q66 0 66 4 Q66 8 58 8 L0 8 L-6 4Z"/><path d="M22 4 L40 4 L28 -16 L20 -16Z"/><path d="M22 4 L40 4 L28 24 L20 24Z"/><path d="M-4 4 L6 4 L2 -8 L-4 -8Z"/></g>
-<path d="M60 172 Q20 182 -10 196" stroke="#e9dfcd" stroke-opacity=".25" stroke-width="1.5" fill="none" stroke-dasharray="3 5"/>
-</svg>
+<img class="art" src="https://upload.wikimedia.org/wikipedia/commons/thumb/6/61/Osaka_Castle_at_Night%2C_November_2016.jpg/1280px-Osaka_Castle_at_Night%2C_November_2016.jpg" alt="大阪城夜景" loading="eager" style="object-position:50% 50%"><a class="credit" href="https://commons.wikimedia.org/wiki/File:Osaka_Castle_at_Night,_November_2016.jpg" target="_blank" rel="noopener">© Martin Falbisoner · CC BY-SA 4.0</a>
 <div class="shade"></div>
 <div class="cap">
 <div class="lab">OSAKA · KYOTO</div>
@@ -146,20 +119,7 @@ h1,h2,h3{font-family:"Noto Serif TC",serif;margin:0;text-wrap:balance}
 
 <!-- DAY 1 -->
 <section class="s" aria-label="Day 1 封面">
-<svg class="art" viewBox="0 0 400 700" preserveAspectRatio="xMidYMid slice" aria-hidden="true">
-<rect width="400" height="700" fill="#0f1220"/>
-<g class="tw"><use href="#st" x="50" y="80"/><use href="#st" x="320" y="60"/><use href="#st" x="180" y="140"/><use href="#st" x="270" y="200"/></g>
-<!-- 百貨與聖誕樹 -->
-<rect x="40" y="200" width="320" height="500" fill="#1a1410"/>
-<g fill="#2a2018"><rect x="60" y="230" width="40" height="60"/><rect x="120" y="230" width="40" height="60"/><rect x="240" y="230" width="40" height="60"/><rect x="300" y="230" width="40" height="60"/></g>
-<g fill="#f6c56b" opacity=".55"><rect x="66" y="238" width="28" height="44"/><rect x="306" y="238" width="28" height="44"/></g>
-<rect x="150" y="300" width="100" height="400" fill="#120d0a"/>
-<path d="M200 330 L250 560 H150Z" fill="#1d3a2c"/><path d="M200 330 L238 470 H162Z" fill="#24483a"/><path d="M200 330 L226 400 H174Z" fill="#2c5546"/>
-<circle cx="200" cy="326" r="9" fill="#fbe3a0"/><circle cx="200" cy="326" r="22" fill="#fbe3a0" opacity=".2"/>
-<g class="tw"><use href="#lt" x="186" y="380"/><use href="#lt" x="214" y="410"/><use href="#lt" x="176" y="450"/><use href="#lt" x="224" y="480"/><use href="#lt" x="196" y="510"/><use href="#lt" x="166" y="540"/><use href="#lt" x="236" y="540"/></g>
-<g fill="#e0533a"><circle cx="205" cy="440" r="4"/><circle cx="185" cy="500" r="4"/><circle cx="220" cy="520" r="4"/></g>
-<rect x="190" y="560" width="20" height="24" fill="#3a2418"/>
-</svg>
+<img class="art" src="https://upload.wikimedia.org/wikipedia/commons/thumb/1/1d/JP-Osaka-Umeda-Hankyu-Department-Store.jpg/1280px-JP-Osaka-Umeda-Hankyu-Department-Store.jpg" alt="阪急梅田本店" loading="lazy" style="object-position:50% 50%"><a class="credit" href="https://commons.wikimedia.org/wiki/File:JP-Osaka-Umeda-Hankyu-Department-Store.jpg" target="_blank" rel="noopener">© Kanchi1979 · CC BY-SA 4.0</a>
 <div class="shade"></div>
 <div class="cap"><div class="lab">DAY 1 · 12/11 五</div><h2>飛抵大阪，<br>看第一棵聖誕樹</h2><p>下午入住四季飯店，晚上散步到阪急本店看鏡球聖誕樹燈光秀。</p></div>
 </section>
@@ -178,24 +138,7 @@ h1,h2,h3{font-family:"Noto Serif TC",serif;margin:0;text-wrap:balance}
 
 <!-- DAY 2 -->
 <section class="s" aria-label="Day 2 封面">
-<svg class="art" viewBox="0 0 400 700" preserveAspectRatio="xMidYMid slice" aria-hidden="true">
-<defs><linearGradient id="dawn" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#2a3a52"/><stop offset=".5" stop-color="#c98a6a"/><stop offset=".7" stop-color="#f0c49a"/></linearGradient></defs>
-<rect width="400" height="700" fill="url(#dawn)"/>
-<circle cx="110" cy="300" r="34" fill="#fbe6c6" opacity=".9"/>
-<path d="M0 360 L90 290 L170 330 L260 260 L340 310 L400 290 V700 H0Z" fill="#5a4a52"/>
-<path d="M0 420 L70 380 L150 410 L240 360 L330 400 L400 380 V700 H0Z" fill="#3a3038"/>
-<!-- 山門 -->
-<g transform="translate(200 400)">
-<rect x="-70" y="44" width="140" height="10" fill="#2a1a16"/>
-<path d="M-96 0 H96 L80 -16 H-80Z" fill="#2a1a16"/><path d="M-80 0 H80 L70 22 H-70Z" fill="#c23b26"/>
-<rect x="-62" y="22" width="12" height="80" fill="#c23b26"/><rect x="50" y="22" width="12" height="80" fill="#c23b26"/>
-<rect x="-30" y="22" width="60" height="22" fill="#1d1210"/>
-</g>
-<rect x="0" y="500" width="400" height="200" fill="#211a1c"/>
-<!-- 達摩 -->
-<g id="dm"><ellipse cx="0" cy="0" rx="16" ry="18" fill="#e0533a"/><ellipse cx="0" cy="-3" rx="9" ry="8" fill="#f8e6d0"/><circle cx="-3" cy="-4" r="1.6" fill="#1a1010"/><circle cx="3" cy="-4" r="1.6" fill="#1a1010"/><path d="M-12 8 Q0 14 12 8" stroke="#f6c56b" stroke-width="2" fill="none"/></g>
-<use href="#dm" x="70" y="540"/><use href="#dm" x="110" y="552"/><use href="#dm" x="290" y="545"/><use href="#dm" x="330" y="556"/><use href="#dm" x="200" y="560"/>
-</svg>
+<img class="art" src="https://upload.wikimedia.org/wikipedia/commons/thumb/5/5a/Daruma_at_Katsu%C5%8D-ji_temple_overlooking_Minoh%2C_Osaka.jpg/1280px-Daruma_at_Katsu%C5%8D-ji_temple_overlooking_Minoh%2C_Osaka.jpg" alt="勝尾寺的達摩" loading="lazy" style="object-position:50% 50%"><a class="credit" href="https://commons.wikimedia.org/wiki/File:Daruma_at_Katsu%C5%8D-ji_temple_overlooking_Minoh,_Osaka.jpg" target="_blank" rel="noopener">© Ouppygirl · CC BY-SA 4.0</a>
 <div class="shade"></div>
 <div class="cap"><div class="lab">DAY 2 · 12/12 六</div><h2>勝尾寺的達摩，<br>梅田的聖誕夜</h2><p>一早上箕面山，中午回茶屋町排神社，傍晚到藍天大樓逛聖誕市集。</p></div>
 </section>
@@ -216,20 +159,7 @@ h1,h2,h3{font-family:"Noto Serif TC",serif;margin:0;text-wrap:balance}
 
 <!-- DAY 3 -->
 <section class="s" aria-label="Day 3 封面">
-<svg class="art" viewBox="0 0 400 700" preserveAspectRatio="xMidYMid slice" aria-hidden="true">
-<rect width="400" height="700" fill="#140c1c"/>
-<!-- 兩岸建築 -->
-<path d="M0 0 H130 V380 L0 470Z" fill="#1e1426"/><path d="M400 0 H270 V380 L400 470Z" fill="#1e1426"/>
-<g><rect x="20" y="90" width="80" height="34" rx="4" fill="#e0533a"/><rect x="30" y="150" width="60" height="70" rx="4" fill="#f6c56b"/><rect x="18" y="250" width="90" height="26" rx="4" fill="#5fc2c7"/>
-<rect x="290" y="110" width="90" height="40" rx="4" fill="#f08bb4"/><rect x="300" y="180" width="64" height="60" rx="4" fill="#f6c56b"/><rect x="286" y="270" width="80" height="24" rx="4" fill="#e0533a"/></g>
-<g opacity=".35"><rect x="10" y="80" width="100" height="54" rx="8" fill="#e0533a"/><rect x="280" y="100" width="110" height="60" rx="8" fill="#f08bb4"/></g>
-<!-- 橋 -->
-<path d="M90 380 Q200 330 310 380 V396 Q200 350 90 396Z" fill="#2a1f30"/>
-<g class="tw"><use href="#lt" x="120" y="372"/><use href="#lt" x="160" y="356"/><use href="#lt" x="200" y="350"/><use href="#lt" x="240" y="356"/><use href="#lt" x="280" y="372"/></g>
-<!-- 運河倒影 -->
-<rect y="400" width="400" height="300" fill="#0c0a18"/>
-<g opacity=".5"><rect x="30" y="430" width="60" height="5" fill="#e0533a"/><rect x="36" y="460" width="48" height="4" fill="#f6c56b"/><rect x="40" y="500" width="40" height="4" fill="#5fc2c7"/><rect x="300" y="440" width="70" height="5" fill="#f08bb4"/><rect x="306" y="476" width="52" height="4" fill="#f6c56b"/><rect x="310" y="520" width="44" height="4" fill="#e0533a"/><rect x="160" y="450" width="80" height="3" fill="#f6c56b"/><rect x="176" y="490" width="48" height="3" fill="#f6c56b"/></g>
-</svg>
+<img class="art" src="https://upload.wikimedia.org/wikipedia/commons/thumb/4/47/Dotonbori%2C_Osaka%2C_at_night%2C_November_2016.jpg/1280px-Dotonbori%2C_Osaka%2C_at_night%2C_November_2016.jpg" alt="道頓堀夜景" loading="lazy" style="object-position:50% 40%"><a class="credit" href="https://commons.wikimedia.org/wiki/File:Dotonbori,_Osaka,_at_night,_November_2016.jpg" target="_blank" rel="noopener">© Martin Falbisoner · CC BY-SA 4.0</a>
 <div class="shade"></div>
 <div class="cap"><div class="lab">DAY 3 · 12/13 日</div><h2>大獅子頭神社，<br>一路逛到美國村</h2><p>上午難波八阪神社，接著道頓堀、心齋橋筋、美國村，全程走路就到。</p></div>
 </section>
@@ -248,24 +178,7 @@ h1,h2,h3{font-family:"Noto Serif TC",serif;margin:0;text-wrap:balance}
 
 <!-- DAY 4 -->
 <section class="s" aria-label="Day 4 封面">
-<svg class="art" viewBox="0 0 400 700" preserveAspectRatio="xMidYMid slice" aria-hidden="true">
-<defs><linearGradient id="dusk" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#1e2a4a"/><stop offset=".45" stop-color="#7a4a5a"/><stop offset=".65" stop-color="#e8946a"/></linearGradient></defs>
-<rect width="400" height="700" fill="url(#dusk)"/>
-<circle cx="300" cy="330" r="40" fill="#fbd3a0" opacity=".85"/>
-<path d="M0 380 Q100 330 200 360 T400 340 V700 H0Z" fill="#4a3040"/>
-<!-- 三重塔 -->
-<g transform="translate(110 220)" fill="#2a1418">
-<rect x="-2" y="-40" width="4" height="40"/>
-<path d="M-36 0 H36 L22 -12 H-22Z"/><rect x="-16" y="0" width="32" height="22" fill="#b8341f"/>
-<path d="M-44 22 H44 L28 10 H-28Z"/><rect x="-20" y="22" width="40" height="26" fill="#b8341f"/>
-<path d="M-52 48 H52 L34 34 H-34Z"/><rect x="-24" y="48" width="48" height="34" fill="#b8341f"/>
-</g>
-<!-- 清水舞台 -->
-<path d="M180 340 H400 V360 H180Z" fill="#2a1418"/><path d="M190 300 H390 L370 280 H210Z" fill="#2a1418"/><rect x="200" y="300" width="180" height="40" fill="#3a1f22"/>
-<g fill="#2a1418"><rect x="196" y="360" width="6" height="200"/><rect x="236" y="360" width="6" height="200"/><rect x="276" y="360" width="6" height="200"/><rect x="316" y="360" width="6" height="200"/><rect x="356" y="360" width="6" height="200"/><rect x="190" y="410" width="180" height="5"/><rect x="190" y="470" width="180" height="5"/></g>
-<g fill="#e0533a" opacity=".85"><circle cx="40" cy="480" r="30"/><circle cx="80" cy="520" r="36"/><circle cx="20" cy="560" r="34"/><circle cx="390" cy="520" r="30"/></g>
-<rect y="560" width="400" height="140" fill="#1a1014"/>
-</svg>
+<img class="art" src="https://upload.wikimedia.org/wikipedia/commons/thumb/8/83/Kiyomizu-dera%2C_Kyoto%2C_November_2016_-01.jpg/1280px-Kiyomizu-dera%2C_Kyoto%2C_November_2016_-01.jpg" alt="清水寺" loading="lazy" style="object-position:50% 50%"><a class="credit" href="https://commons.wikimedia.org/wiki/File:Kiyomizu-dera,_Kyoto,_November_2016_-01.jpg" target="_blank" rel="noopener">© Martin Falbisoner · CC BY-SA 4.0</a>
 <div class="shade"></div>
 <div class="cap"><div class="lab">DAY 4 · 12/14 一</div><h2>京都一日，<br>從糺之森到清水舞台</h2><p>京阪特急直達出町柳，早上下鴨神社，下午清水寺看夕陽。</p></div>
 </section>
@@ -284,18 +197,7 @@ h1,h2,h3{font-family:"Noto Serif TC",serif;margin:0;text-wrap:balance}
 
 <!-- DAY 5 -->
 <section class="s" aria-label="Day 5 封面">
-<svg class="art" viewBox="0 0 400 700" preserveAspectRatio="xMidYMid slice" aria-hidden="true">
-<defs><linearGradient id="noon" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#3a5a7a"/><stop offset=".5" stop-color="#d9a37a"/><stop offset=".7" stop-color="#f4cf9a"/></linearGradient></defs>
-<rect width="400" height="700" fill="url(#noon)"/>
-<circle cx="200" cy="360" r="60" fill="#fde2b0" opacity=".9"/>
-<rect y="380" width="400" height="320" fill="#2a3a4c"/>
-<g fill="#f4cf9a" opacity=".5"><rect x="140" y="400" width="120" height="3"/><rect x="160" y="420" width="80" height="3"/><rect x="180" y="440" width="40" height="3"/></g>
-<!-- 跑道 -->
-<path d="M120 700 L180 470 H220 L280 700Z" fill="#1c2530"/>
-<g fill="#f6c56b"><rect x="198" y="490" width="4" height="14"/><rect x="198" y="530" width="4" height="20"/><rect x="197" y="590" width="6" height="28"/><rect x="196" y="660" width="8" height="34"/></g>
-<!-- 飛機 -->
-<g transform="translate(210 220) rotate(-18) scale(1.6)" fill="#1e2632"><path d="M0 0 L58 0 Q66 0 66 4 Q66 8 58 8 L0 8 L-6 4Z"/><path d="M22 4 L40 4 L28 -16 L20 -16Z"/><path d="M22 4 L40 4 L28 24 L20 24Z"/><path d="M-4 4 L6 4 L2 -8 L-4 -8Z"/></g>
-</svg>
+<img class="art" src="https://upload.wikimedia.org/wikipedia/commons/thumb/5/56/%E9%96%A2%E8%A5%BF%E5%9B%BD%E9%9A%9B%E7%A9%BA%E6%B8%AF%E5%85%A8%E4%BD%93%E5%86%99%E7%9C%9F20220811.jpg/1280px-%E9%96%A2%E8%A5%BF%E5%9B%BD%E9%9A%9B%E7%A9%BA%E6%B8%AF%E5%85%A8%E4%BD%93%E5%86%99%E7%9C%9F20220811.jpg" alt="關西國際機場" loading="lazy" style="object-position:50% 50%"><a class="credit" href="https://commons.wikimedia.org/wiki/File:%E9%96%A2%E8%A5%BF%E5%9B%BD%E9%9A%9B%E7%A9%BA%E6%B8%AF%E5%85%A8%E4%BD%93%E5%86%99%E7%9C%9F20220811.jpg" target="_blank" rel="noopener">© Ankou1192 · CC BY-SA 4.0</a>
 <div class="shade"></div>
 <div class="cap"><div class="lab">DAY 5 · 12/15 二</div><h2>帶著聖誕燈光，<br>飛回台北</h2><p>上午最後採買，中午退房前往關西機場。</p></div>
 </section>
@@ -313,12 +215,9 @@ h1,h2,h3{font-family:"Noto Serif TC",serif;margin:0;text-wrap:balance}
 
 <!-- 結尾 -->
 <section class="s hero" aria-label="結尾">
-<svg class="art" viewBox="0 0 400 700" preserveAspectRatio="xMidYMid slice" aria-hidden="true">
-<rect width="400" height="700" fill="#0b0a08"/>
-<g class="tw"><use href="#lt" x="60" y="120"/><use href="#lt" x="140" y="90"/><use href="#lt" x="220" y="130"/><use href="#lt" x="300" y="100"/><use href="#lt" x="350" y="160"/><use href="#lt" x="100" y="200"/><use href="#lt" x="260" y="210"/><use href="#lt" x="180" y="250"/><use href="#lt" x="40" y="280"/><use href="#lt" x="330" y="290"/></g>
-</svg>
+<img class="art" src="https://upload.wikimedia.org/wikipedia/commons/thumb/9/9b/Night_in_Osaka%28Umeda_Sky_Building-East%29.jpg/1280px-Night_in_Osaka%28Umeda_Sky_Building-East%29.jpg" alt="梅田藍天大樓夜景" loading="lazy" style="object-position:50% 50%"><a class="credit" href="https://commons.wikimedia.org/wiki/File:Night_in_Osaka(Umeda_Sky_Building-East).jpg" target="_blank" rel="noopener">© KENPEI · CC BY-SA 3.0</a>
 <div class="shade"></div>
-<div class="cap"><div class="lab">SEE YOU IN OSAKA</div><h1>旅途<br>愉快</h1><p>‹ 點左邊回上一張，或回到總覽選擇日期。</p></div>
+<div class="cap"><div class="lab">SEE YOU IN OSAKA</div><h1>旅途<br>愉快</h1><p>‹ 點左邊回上一張，或回到總覽選擇日期。</p><p style="font-size:12px;color:#a39a8b">照片來源：Wikimedia Commons，依各圖標示的創用 CC 授權使用。</p></div>
 </section>
 
 </main>
