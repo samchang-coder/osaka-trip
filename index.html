@@ -1,0 +1,353 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#0b0a08">
+<title>大阪 小旅行</title>
+<meta name="claude:search" content="一份 12/11 到 12/15 大阪與京都五天行程的故事式網頁，像手機限時動態一樣左右翻頁。每天一張插畫封面，接著是時間軸、地鐵與巴士搭乘方式，以及 Google 地圖導航連結。深色夜景配暖色燈光，風格像旅遊雜誌的圖文頁。">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Noto+Serif+TC:wght@600;900&family=Noto+Sans+TC:wght@400;500;700&display=swap" rel="stylesheet">
+<style>
+/* VOICE  溫柔的冬日旅遊雜誌，像翻閱手機限時動態
+   IDEA   一疊故事卡：封面、每天一張插畫、再一張行程細節
+   PICTURE 每天一幅夜景插畫（機場燈火、箕面山寺、道頓堀運河、清水舞台、夕陽航班）
+   COLOUR 近黑 #0b0a08、米白字、鳥居朱紅點綴、燈光暖黃
+   TYPE   Noto Serif TC 900 標題 / Noto Sans TC 內文；LAYOUT 全螢幕橫向翻頁，內容欄 560px */
+:root{color-scheme:dark;--bg:#0b0a08;--ink:#f3ece0;--mute:#a39a8b;--line:#2a2620;--red:#e0533a;--glow:#f6c56b;--card:#15130f}
+*{box-sizing:border-box;min-width:0}
+html,body{height:100%}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.6 "Noto Sans TC",system-ui,sans-serif;overflow:hidden;-webkit-font-smoothing:antialiased}
+a{color:inherit}
+h1,h2,h3{font-family:"Noto Serif TC",serif;margin:0;text-wrap:balance}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important;scroll-behavior:auto!important}}
+</style>
+</head>
+<body>
+<style>
+.deck{position:fixed;inset:0;display:flex;overflow-x:auto;overflow-y:hidden;scroll-snap-type:x mandatory;scroll-behavior:smooth;scrollbar-width:none}
+.deck::-webkit-scrollbar{display:none}
+.s{flex:0 0 100%;height:100%;scroll-snap-align:start;position:relative;overflow:hidden}
+.bar{position:fixed;z-index:5;top:0;left:0;right:0;display:flex;gap:4px;padding:calc(env(safe-area-inset-top) + 10px) 14px 0;pointer-events:none}
+.bar i{flex:1;height:3px;border-radius:2px;background:rgba(243,236,224,.22);overflow:hidden}
+.bar i b{display:block;height:100%;width:0;background:var(--ink);transition:width .35s}
+.nav{position:fixed;z-index:5;bottom:calc(env(safe-area-inset-bottom) + 14px);left:0;right:0;display:flex;justify-content:center;align-items:center;gap:14px;pointer-events:none;color:var(--mute);font-size:13px}
+.nav button{pointer-events:auto;width:44px;height:44px;border-radius:50%;border:1px solid var(--line);background:rgba(11,10,8,.7);color:var(--ink);font-size:22px;cursor:pointer;backdrop-filter:blur(6px)}
+.nav button:focus-visible{outline:2px solid var(--glow)}
+/* 封面式卡片 */
+.art{position:absolute;inset:0;width:100%;height:100%}
+.shade{position:absolute;inset:0;background:linear-gradient(180deg,rgba(11,10,8,0) 38%,rgba(11,10,8,.75) 64%,#0b0a08 86%)}
+.cap{position:absolute;left:0;right:0;bottom:0;padding:0 max(6vw,22px) calc(env(safe-area-inset-bottom) + 86px);max-width:620px;margin:auto}
+.lab{font-size:13px;color:var(--glow);letter-spacing:.06em;margin-bottom:10px}
+.cap h2{font-size:clamp(34px,9vw,52px);line-height:1.08;font-weight:900}
+.cap p{color:#d9d0c1;margin:14px 0 0;max-width:30em}
+.hero h1{font-size:clamp(54px,16vw,96px);line-height:1;font-weight:900}
+.hero .date{font-family:"Noto Serif TC",serif;font-size:clamp(20px,5vw,28px);margin-top:12px;color:var(--ink)}
+.hero .date span{color:var(--red)}
+.tw{animation:tw 3.2s ease-in-out infinite}
+@keyframes tw{50%{opacity:.25}}
+/* 細節卡片 */
+.page{height:100%;overflow-y:auto;padding:calc(env(safe-area-inset-top) + 44px) max(6vw,22px) calc(env(safe-area-inset-bottom) + 96px);-webkit-overflow-scrolling:touch}
+.in{max-width:560px;margin:auto}
+.in>h2{font-size:clamp(28px,7vw,38px);line-height:1.12;font-weight:900;margin-bottom:6px}
+.in>.sub{color:var(--mute);margin:0 0 26px}
+.tl{list-style:none;margin:0;padding:0}
+.tl li{display:grid;grid-template-columns:64px minmax(0,1fr);gap:0 14px;padding:16px 0;border-top:1px solid var(--line)}
+.tl .t{font-family:"Noto Serif TC",serif;font-weight:900;font-size:20px;line-height:1.3;color:var(--ink);white-space:nowrap}
+.tl h3{font-size:19px;font-weight:600;line-height:1.35}
+.tl .meta{color:var(--mute);font-size:14px;margin-top:2px}
+.go{margin:10px 0 0;padding:0;list-style:none;display:grid;gap:6px}
+.go li{display:flex;gap:8px;align-items:baseline;border:0;padding:0;font-size:14.5px;color:#ddd4c5;grid-template-columns:none}
+.go em{flex:none;font-style:normal;font-size:12px;font-weight:700;padding:1px 8px;border-radius:99px;background:var(--card);border:1px solid var(--line);color:var(--glow)}
+.go em.m{color:#ff8a72;border-color:#4a2219;background:#24120d}
+.go em.b{color:#9fd3b4;border-color:#1f3a2c;background:#0f1d16}
+.go em.w{color:var(--mute)}
+.map{display:inline-block;margin-top:10px;font-size:14px;font-weight:500;color:var(--glow);text-decoration:none;border-bottom:1px solid rgba(246,197,107,.35);padding:4px 0}
+.note{margin-top:22px;padding:14px 16px;border-radius:12px;background:var(--card);border:1px solid var(--line);font-size:14.5px;color:#d9d0c1}
+.note b{color:var(--ink)}
+/* 總覽 */
+.ov{list-style:none;margin:0;padding:0}
+.ov li{border-top:1px solid var(--line)}
+.ov button{all:unset;box-sizing:border-box;width:100%;display:grid;grid-template-columns:76px minmax(0,1fr) 20px;gap:12px;align-items:center;padding:16px 0;cursor:pointer}
+.ov button:focus-visible{outline:2px solid var(--glow);outline-offset:4px}
+.ov .d{font-family:"Noto Serif TC",serif;font-weight:900;font-size:18px;line-height:1.2}
+.ov .d small{display:block;font:500 12px "Noto Sans TC",sans-serif;color:var(--red);margin-top:2px}
+.ov .k{font-size:15.5px}
+.ov .k span{display:block;color:var(--mute);font-size:13.5px}
+.ov .ar{color:var(--mute)}
+.fl{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px;margin-top:22px}
+.fl div{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:12px 14px;font-size:13.5px;color:var(--mute)}
+.fl b{display:block;font-family:"Noto Serif TC",serif;color:var(--ink);font-size:18px;margin:2px 0}
+</style>
+
+<div class="bar" id="bar" aria-hidden="true"></div>
+
+<main class="deck" id="deck">
+
+<!-- 封面 -->
+<section class="s hero" aria-label="封面">
+<svg class="art" viewBox="0 0 400 700" preserveAspectRatio="xMidYMid slice" aria-hidden="true">
+<defs>
+<linearGradient id="sky" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#0d1630"/><stop offset=".55" stop-color="#2a1f3a"/><stop offset=".8" stop-color="#5a2f2a"/></linearGradient>
+<radialGradient id="moon"><stop offset="0" stop-color="#fff6e2"/><stop offset=".6" stop-color="#f6e2b8"/><stop offset="1" stop-color="#f6e2b8" stop-opacity="0"/></radialGradient>
+<g id="st"><circle r="1.3" fill="#fff"/></g>
+<g id="lt"><circle r="2.2" fill="#f6c56b"/><circle r="6" fill="#f6c56b" opacity=".18"/></g>
+</defs>
+<rect width="400" height="700" fill="url(#sky)"/>
+<circle cx="300" cy="120" r="70" fill="url(#moon)" opacity=".5"/><circle cx="300" cy="120" r="26" fill="#fbf0d6"/>
+<g class="tw"><use href="#st" x="40" y="60"/><use href="#st" x="120" y="110"/><use href="#st" x="200" y="50"/><use href="#st" x="80" y="200"/><use href="#st" x="360" y="230"/><use href="#st" x="240" y="180"/></g>
+<!-- 遠山 -->
+<path d="M0 360 L60 320 L130 345 L210 300 L290 335 L360 310 L400 325 V460 H0Z" fill="#241a2c"/>
+<!-- 城郭 -->
+<g transform="translate(250 300)">
+<rect x="-6" y="80" width="92" height="40" fill="#1a1420"/>
+<path d="M-14 82 H94 L80 70 H0Z" fill="#2c2233"/><rect x="6" y="50" width="68" height="20" fill="#1e1726"/>
+<path d="M-4 52 H84 L70 40 H10Z" fill="#33283b"/><rect x="18" y="24" width="44" height="16" fill="#1e1726"/>
+<path d="M8 26 H72 L60 12 H20Z" fill="#3a2e43"/><rect x="30" y="2" width="20" height="10" fill="#e8c46a"/>
+<rect x="14" y="56" width="6" height="8" fill="#f6c56b"/><rect x="60" y="56" width="6" height="8" fill="#f6c56b"/><rect x="36" y="28" width="8" height="8" fill="#f6c56b"/>
+</g>
+<!-- 天際線 -->
+<path d="M0 470 V420 H30 V395 H55 V430 H80 V370 H110 V440 H140 V400 H165 V350 H185 V330 H195 V350 H210 V420 H240 V445 H260 V410 H290 V455 H320 V390 H350 V430 H380 V405 H400 V700 H0Z" fill="#120f14"/>
+<g fill="#f6c56b" opacity=".85"><rect x="86" y="382" width="4" height="5"/><rect x="96" y="398" width="4" height="5"/><rect x="171" y="362" width="4" height="5"/><rect x="171" y="380" width="4" height="5"/><rect x="326" y="402" width="4" height="5"/><rect x="336" y="418" width="4" height="5"/><rect x="40" y="404" width="4" height="5"/><rect x="146" y="412" width="4" height="5"/></g>
+<!-- 聖誕燈串 -->
+<path d="M0 500 Q100 530 200 505 T400 510" fill="none" stroke="#3a2e2a" stroke-width="1.2"/>
+<g class="tw"><use href="#lt" x="30" y="510"/><use href="#lt" x="90" y="521"/><use href="#lt" x="150" y="516"/><use href="#lt" x="210" y="504"/><use href="#lt" x="270" y="502"/><use href="#lt" x="330" y="510"/><use href="#lt" x="385" y="511"/></g>
+<!-- 飛機 -->
+<g transform="translate(70 150) rotate(-12)" fill="#e9dfcd"><path d="M0 0 L58 0 Q66 0 66 4 Q66 8 58 8 L0 8 L-6 4Z"/><path d="M22 4 L40 4 L28 -16 L20 -16Z"/><path d="M22 4 L40 4 L28 24 L20 24Z"/><path d="M-4 4 L6 4 L2 -8 L-4 -8Z"/></g>
+<path d="M60 172 Q20 182 -10 196" stroke="#e9dfcd" stroke-opacity=".25" stroke-width="1.5" fill="none" stroke-dasharray="3 5"/>
+</svg>
+<div class="shade"></div>
+<div class="cap">
+<div class="lab">OSAKA · KYOTO</div>
+<h1>大阪<br>小旅行</h1>
+<div class="date">12.11 <span>—</span> 12.15</div>
+<p>五天四夜，住大阪四季飯店。<br>點右邊翻下一張 ›</p>
+</div>
+</section>
+
+<!-- 總覽 -->
+<section class="s" aria-label="行程總覽"><div class="page"><div class="in">
+<div class="lab">行程總覽</div>
+<h2>五天，一條路線</h2>
+<p class="sub">每天都從梅田出發，最遠一天到京都。</p>
+<ul class="ov">
+<li><button data-go="2"><span class="d">12/11<small>週五</small></span><span class="k">抵達・阪急聖誕燈光<span>關西機場 → 四季飯店 → 阪急本店</span></span><span class="ar">›</span></button></li>
+<li><button data-go="4"><span class="d">12/12<small>週六</small></span><span class="k">勝尾寺・梅田聖誕<span>箕面 → 茶屋町 → 藍天大樓</span></span><span class="ar">›</span></button></li>
+<li><button data-go="6"><span class="d">12/13<small>週日</small></span><span class="k">難波・心齋橋<span>八阪神社 → 道頓堀 → 美國村</span></span><span class="ar">›</span></button></li>
+<li><button data-go="8"><span class="d">12/14<small>週一</small></span><span class="k">京都一日<span>下鴨神社 → 清水寺</span></span><span class="ar">›</span></button></li>
+<li><button data-go="10"><span class="d">12/15<small>週二</small></span><span class="k">返程<span>梅田 → 關西機場</span></span><span class="ar">›</span></button></li>
+</ul>
+<div class="fl">
+<div>去程 12/11<b>CX564</b>桃園 T1 11:15 → 關西 14:55</div>
+<div>回程 12/15<b>CX565</b>關西 16:15 → 桃園 18:30</div>
+</div>
+<div class="note"><b>交通卡：</b>ICOCA 或手機 Suica，地鐵、京阪、阪急、京都市巴士都能刷。飯店最近的是御堂筋線「梅田」站 M16，步行約 10 分。</div>
+</div></div></section>
+
+<!-- DAY 1 -->
+<section class="s" aria-label="Day 1 封面">
+<svg class="art" viewBox="0 0 400 700" preserveAspectRatio="xMidYMid slice" aria-hidden="true">
+<rect width="400" height="700" fill="#0f1220"/>
+<g class="tw"><use href="#st" x="50" y="80"/><use href="#st" x="320" y="60"/><use href="#st" x="180" y="140"/><use href="#st" x="270" y="200"/></g>
+<!-- 百貨與聖誕樹 -->
+<rect x="40" y="200" width="320" height="500" fill="#1a1410"/>
+<g fill="#2a2018"><rect x="60" y="230" width="40" height="60"/><rect x="120" y="230" width="40" height="60"/><rect x="240" y="230" width="40" height="60"/><rect x="300" y="230" width="40" height="60"/></g>
+<g fill="#f6c56b" opacity=".55"><rect x="66" y="238" width="28" height="44"/><rect x="306" y="238" width="28" height="44"/></g>
+<rect x="150" y="300" width="100" height="400" fill="#120d0a"/>
+<path d="M200 330 L250 560 H150Z" fill="#1d3a2c"/><path d="M200 330 L238 470 H162Z" fill="#24483a"/><path d="M200 330 L226 400 H174Z" fill="#2c5546"/>
+<circle cx="200" cy="326" r="9" fill="#fbe3a0"/><circle cx="200" cy="326" r="22" fill="#fbe3a0" opacity=".2"/>
+<g class="tw"><use href="#lt" x="186" y="380"/><use href="#lt" x="214" y="410"/><use href="#lt" x="176" y="450"/><use href="#lt" x="224" y="480"/><use href="#lt" x="196" y="510"/><use href="#lt" x="166" y="540"/><use href="#lt" x="236" y="540"/></g>
+<g fill="#e0533a"><circle cx="205" cy="440" r="4"/><circle cx="185" cy="500" r="4"/><circle cx="220" cy="520" r="4"/></g>
+<rect x="190" y="560" width="20" height="24" fill="#3a2418"/>
+</svg>
+<div class="shade"></div>
+<div class="cap"><div class="lab">DAY 1 · 12/11 五</div><h2>飛抵大阪，<br>看第一棵聖誕樹</h2><p>下午入住四季飯店，晚上散步到阪急本店看鏡球聖誕樹燈光秀。</p></div>
+</section>
+
+<section class="s" aria-label="Day 1 行程"><div class="page"><div class="in">
+<div class="lab">DAY 1 · 12/11 五</div><h2>抵達日</h2><p class="sub">不趕，晚上一個點就好。</p>
+<ul class="tl">
+<li><span class="t">11:15</span><div><h3>國泰 CX564 出發</h3><div class="meta">桃園機場第一航廈 → 14:55 抵達關西機場</div></div></li>
+<li><span class="t">15:30</span><div><h3>專車前往飯店</h3><div class="meta">約 60 分鐘</div></div></li>
+<li><span class="t">16:30</span><div><h3>入住大阪四季飯店</h3><div class="meta">稍作休息，享受飯店設施</div><a class="map" href="https://www.google.com/maps/search/?api=1&query=Four+Seasons+Hotel+Osaka" target="_blank" rel="noopener">Google 地圖導航 ›</a></div></li>
+<li><span class="t">19:00</span><div><h3>阪急梅田聖誕燈光秀</h3><div class="meta">阪急うめだ本店 9F 祝祭廣場・鏡球聖誕樹搭配音樂燈光</div>
+<ul class="go"><li><em class="w">步行</em>飯店出發約 16 分，或阪急大阪梅田站步行 3 分</li></ul>
+<a class="map" href="https://www.google.com/maps/search/?api=1&query=阪急うめだ本店" target="_blank" rel="noopener">Google 地圖導航 ›</a></div></li>
+</ul>
+</div></div></section>
+
+<!-- DAY 2 -->
+<section class="s" aria-label="Day 2 封面">
+<svg class="art" viewBox="0 0 400 700" preserveAspectRatio="xMidYMid slice" aria-hidden="true">
+<defs><linearGradient id="dawn" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#2a3a52"/><stop offset=".5" stop-color="#c98a6a"/><stop offset=".7" stop-color="#f0c49a"/></linearGradient></defs>
+<rect width="400" height="700" fill="url(#dawn)"/>
+<circle cx="110" cy="300" r="34" fill="#fbe6c6" opacity=".9"/>
+<path d="M0 360 L90 290 L170 330 L260 260 L340 310 L400 290 V700 H0Z" fill="#5a4a52"/>
+<path d="M0 420 L70 380 L150 410 L240 360 L330 400 L400 380 V700 H0Z" fill="#3a3038"/>
+<!-- 山門 -->
+<g transform="translate(200 400)">
+<rect x="-70" y="44" width="140" height="10" fill="#2a1a16"/>
+<path d="M-96 0 H96 L80 -16 H-80Z" fill="#2a1a16"/><path d="M-80 0 H80 L70 22 H-70Z" fill="#c23b26"/>
+<rect x="-62" y="22" width="12" height="80" fill="#c23b26"/><rect x="50" y="22" width="12" height="80" fill="#c23b26"/>
+<rect x="-30" y="22" width="60" height="22" fill="#1d1210"/>
+</g>
+<rect x="0" y="500" width="400" height="200" fill="#211a1c"/>
+<!-- 達摩 -->
+<g id="dm"><ellipse cx="0" cy="0" rx="16" ry="18" fill="#e0533a"/><ellipse cx="0" cy="-3" rx="9" ry="8" fill="#f8e6d0"/><circle cx="-3" cy="-4" r="1.6" fill="#1a1010"/><circle cx="3" cy="-4" r="1.6" fill="#1a1010"/><path d="M-12 8 Q0 14 12 8" stroke="#f6c56b" stroke-width="2" fill="none"/></g>
+<use href="#dm" x="70" y="540"/><use href="#dm" x="110" y="552"/><use href="#dm" x="290" y="545"/><use href="#dm" x="330" y="556"/><use href="#dm" x="200" y="560"/>
+</svg>
+<div class="shade"></div>
+<div class="cap"><div class="lab">DAY 2 · 12/12 六</div><h2>勝尾寺的達摩，<br>梅田的聖誕夜</h2><p>一早上箕面山，中午回茶屋町排神社，傍晚到藍天大樓逛聖誕市集。</p></div>
+</section>
+
+<section class="s" aria-label="Day 2 行程"><div class="page"><div class="in">
+<div class="lab">DAY 2 · 12/12 六</div><h2>箕面山與梅田</h2><p class="sub">今天最遠的是勝尾寺，越早去人越少。</p>
+<ul class="tl">
+<li><span class="t">08:00</span><div><h3>出發前往勝尾寺</h3>
+<ul class="go"><li><em class="m">地鐵</em>梅田 M16 搭御堂筋線往「箕面萱野」，坐到終點，約 25 分</li><li><em>計程車</em>箕面萱野站轉計程車上山，約 15–20 分</li><li><em class="w">備案</em>飯店直接叫車，約 40–50 分</li></ul></div></li>
+<li><span class="t">08:45</span><div><h3>勝尾寺</h3><div class="meta">8:00–17:00・滿山勝運達摩，預留約 1.5 小時</div><a class="map" href="https://www.google.com/maps/search/?api=1&query=勝尾寺+箕面市粟生間谷2914-1" target="_blank" rel="noopener">Google 地圖導航 ›</a></div></li>
+<li><span class="t">11:30</span><div><h3>回到梅田</h3><ul class="go"><li><em>計程車</em>到箕面萱野站</li><li><em class="m">地鐵</em>御堂筋線回梅田，約 25 分</li></ul></div></li>
+<li><span class="t">12:30</span><div><h3>綱敷天神社御旅社</h3><div class="meta">13:00–17:00 開放・最好盡早排隊</div><ul class="go"><li><em class="w">步行</em>梅田站北側往茶屋町，約 7 分</li></ul><a class="map" href="https://www.google.com/maps/search/?api=1&query=綱敷天神社御旅社+北区茶屋町12-5" target="_blank" rel="noopener">Google 地圖導航 ›</a></div></li>
+<li><span class="t">14:30</span><div><h3>藍瓶咖啡 梅田茶屋町店</h3><div class="meta">8:00–21:00・アーバンテラス A 棟</div><ul class="go"><li><em class="w">步行</em>同在茶屋町，約 2 分</li></ul><a class="map" href="https://www.google.com/maps/search/?api=1&query=Blue+Bottle+Coffee+Umeda+Chayamachi" target="_blank" rel="noopener">Google 地圖導航 ›</a></div></li>
+<li><span class="t">15:30</span><div><h3>下午茶二選一</h3><div class="meta">Afternoon Tea 大阪店 10:30–20:30<br>HARBS 大丸梅田店 11:00–20:00</div><ul class="go"><li><em class="w">步行</em>大丸梅田在 JR 大阪站南側，茶屋町走約 10 分</li></ul><a class="map" href="https://www.google.com/maps/search/?api=1&query=HARBS+大丸梅田店" target="_blank" rel="noopener">Google 地圖導航 ›</a></div></li>
+<li><span class="t">17:30</span><div><h3>梅田藍天大樓聖誕市集</h3><div class="meta">1 樓廣場・巨大聖誕樹與歐風木屋市集，天黑後最好拍</div><ul class="go"><li><em class="w">步行</em>JR 大阪站走地下道往西北，約 10 分</li><li><em>回飯店</em>步行約 20 分，或計程車約 5 分</li></ul><a class="map" href="https://www.google.com/maps/search/?api=1&query=Umeda+Sky+Building" target="_blank" rel="noopener">Google 地圖導航 ›</a></div></li>
+</ul>
+</div></div></section>
+
+<!-- DAY 3 -->
+<section class="s" aria-label="Day 3 封面">
+<svg class="art" viewBox="0 0 400 700" preserveAspectRatio="xMidYMid slice" aria-hidden="true">
+<rect width="400" height="700" fill="#140c1c"/>
+<!-- 兩岸建築 -->
+<path d="M0 0 H130 V380 L0 470Z" fill="#1e1426"/><path d="M400 0 H270 V380 L400 470Z" fill="#1e1426"/>
+<g><rect x="20" y="90" width="80" height="34" rx="4" fill="#e0533a"/><rect x="30" y="150" width="60" height="70" rx="4" fill="#f6c56b"/><rect x="18" y="250" width="90" height="26" rx="4" fill="#5fc2c7"/>
+<rect x="290" y="110" width="90" height="40" rx="4" fill="#f08bb4"/><rect x="300" y="180" width="64" height="60" rx="4" fill="#f6c56b"/><rect x="286" y="270" width="80" height="24" rx="4" fill="#e0533a"/></g>
+<g opacity=".35"><rect x="10" y="80" width="100" height="54" rx="8" fill="#e0533a"/><rect x="280" y="100" width="110" height="60" rx="8" fill="#f08bb4"/></g>
+<!-- 橋 -->
+<path d="M90 380 Q200 330 310 380 V396 Q200 350 90 396Z" fill="#2a1f30"/>
+<g class="tw"><use href="#lt" x="120" y="372"/><use href="#lt" x="160" y="356"/><use href="#lt" x="200" y="350"/><use href="#lt" x="240" y="356"/><use href="#lt" x="280" y="372"/></g>
+<!-- 運河倒影 -->
+<rect y="400" width="400" height="300" fill="#0c0a18"/>
+<g opacity=".5"><rect x="30" y="430" width="60" height="5" fill="#e0533a"/><rect x="36" y="460" width="48" height="4" fill="#f6c56b"/><rect x="40" y="500" width="40" height="4" fill="#5fc2c7"/><rect x="300" y="440" width="70" height="5" fill="#f08bb4"/><rect x="306" y="476" width="52" height="4" fill="#f6c56b"/><rect x="310" y="520" width="44" height="4" fill="#e0533a"/><rect x="160" y="450" width="80" height="3" fill="#f6c56b"/><rect x="176" y="490" width="48" height="3" fill="#f6c56b"/></g>
+</svg>
+<div class="shade"></div>
+<div class="cap"><div class="lab">DAY 3 · 12/13 日</div><h2>大獅子頭神社，<br>一路逛到美國村</h2><p>上午難波八阪神社，接著道頓堀、心齋橋筋、美國村，全程走路就到。</p></div>
+</section>
+
+<section class="s" aria-label="Day 3 行程"><div class="page"><div class="in">
+<div class="lab">DAY 3 · 12/13 日</div><h2>難波・心齋橋</h2><p class="sub">由南往北走，最後從心齋橋搭車回飯店。</p>
+<ul class="tl">
+<li><span class="t">09:00</span><div><h3>前往難波</h3><ul class="go"><li><em class="m">地鐵</em>梅田 M16 搭御堂筋線往「天王寺」→ 難波 M20，4 站約 8 分</li></ul></div></li>
+<li><span class="t">09:30</span><div><h3>難波八阪神社</h3><div class="meta">6:30–17:00・巨大獅子殿</div><ul class="go"><li><em class="w">步行</em>難波站往西南約 10 分</li></ul><a class="map" href="https://www.google.com/maps/search/?api=1&query=難波八阪神社" target="_blank" rel="noopener">Google 地圖導航 ›</a></div></li>
+<li><span class="t">11:00</span><div><h3>道頓堀</h3><div class="meta">午餐時間</div><ul class="go"><li><em class="w">步行</em>神社出發約 12 分</li></ul><a class="map" href="https://www.google.com/maps/search/?api=1&query=道頓堀" target="_blank" rel="noopener">Google 地圖導航 ›</a></div></li>
+<li><span class="t">13:00</span><div><h3>心齋橋筋商店街</h3><div class="meta">沿商店街一路往北逛</div><a class="map" href="https://www.google.com/maps/search/?api=1&query=心斎橋筋商店街" target="_blank" rel="noopener">Google 地圖導航 ›</a></div></li>
+<li><span class="t">15:00</span><div><h3>美國村</h3><ul class="go"><li><em class="w">步行</em>心齋橋西側約 5 分</li></ul><a class="map" href="https://www.google.com/maps/search/?api=1&query=アメリカ村+大阪" target="_blank" rel="noopener">Google 地圖導航 ›</a></div></li>
+<li><span class="t">18:00</span><div><h3>回飯店</h3><ul class="go"><li><em class="m">地鐵</em>心齋橋 M19 搭御堂筋線往「新大阪」→ 梅田 M16，3 站約 7 分</li></ul></div></li>
+</ul>
+</div></div></section>
+
+<!-- DAY 4 -->
+<section class="s" aria-label="Day 4 封面">
+<svg class="art" viewBox="0 0 400 700" preserveAspectRatio="xMidYMid slice" aria-hidden="true">
+<defs><linearGradient id="dusk" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#1e2a4a"/><stop offset=".45" stop-color="#7a4a5a"/><stop offset=".65" stop-color="#e8946a"/></linearGradient></defs>
+<rect width="400" height="700" fill="url(#dusk)"/>
+<circle cx="300" cy="330" r="40" fill="#fbd3a0" opacity=".85"/>
+<path d="M0 380 Q100 330 200 360 T400 340 V700 H0Z" fill="#4a3040"/>
+<!-- 三重塔 -->
+<g transform="translate(110 220)" fill="#2a1418">
+<rect x="-2" y="-40" width="4" height="40"/>
+<path d="M-36 0 H36 L22 -12 H-22Z"/><rect x="-16" y="0" width="32" height="22" fill="#b8341f"/>
+<path d="M-44 22 H44 L28 10 H-28Z"/><rect x="-20" y="22" width="40" height="26" fill="#b8341f"/>
+<path d="M-52 48 H52 L34 34 H-34Z"/><rect x="-24" y="48" width="48" height="34" fill="#b8341f"/>
+</g>
+<!-- 清水舞台 -->
+<path d="M180 340 H400 V360 H180Z" fill="#2a1418"/><path d="M190 300 H390 L370 280 H210Z" fill="#2a1418"/><rect x="200" y="300" width="180" height="40" fill="#3a1f22"/>
+<g fill="#2a1418"><rect x="196" y="360" width="6" height="200"/><rect x="236" y="360" width="6" height="200"/><rect x="276" y="360" width="6" height="200"/><rect x="316" y="360" width="6" height="200"/><rect x="356" y="360" width="6" height="200"/><rect x="190" y="410" width="180" height="5"/><rect x="190" y="470" width="180" height="5"/></g>
+<g fill="#e0533a" opacity=".85"><circle cx="40" cy="480" r="30"/><circle cx="80" cy="520" r="36"/><circle cx="20" cy="560" r="34"/><circle cx="390" cy="520" r="30"/></g>
+<rect y="560" width="400" height="140" fill="#1a1014"/>
+</svg>
+<div class="shade"></div>
+<div class="cap"><div class="lab">DAY 4 · 12/14 一</div><h2>京都一日，<br>從糺之森到清水舞台</h2><p>京阪特急直達出町柳，早上下鴨神社，下午清水寺看夕陽。</p></div>
+</section>
+
+<section class="s" aria-label="Day 4 行程"><div class="page"><div class="in">
+<div class="lab">DAY 4 · 12/14 一</div><h2>京都</h2><p class="sub">12 月下午 4 點半左右天黑，清水寺排在後段剛好。</p>
+<ul class="tl">
+<li><span class="t">08:00</span><div><h3>前往京都</h3><ul class="go"><li><em class="m">地鐵</em>梅田 M16 搭御堂筋線 → 淀屋橋 M17，1 站</li><li><em>京阪</em>淀屋橋搭往「出町柳」特急，坐到終點約 55 分</li></ul></div></li>
+<li><span class="t">09:15</span><div><h3>下鴨神社</h3><div class="meta">6:30–17:00・世界遺產糺之森</div><ul class="go"><li><em class="w">步行</em>出町柳站 5 號出口約 12 分</li></ul><a class="map" href="https://www.google.com/maps/search/?api=1&query=下鴨神社" target="_blank" rel="noopener">Google 地圖導航 ›</a></div></li>
+<li><span class="t">11:00</span><div><h3>前往清水寺</h3><ul class="go"><li><em class="w">步行</em>往東過高野川，到東大路通「飛鳥井町」站牌，約 15 分</li><li><em class="b">巴士</em>市巴士 206 往「東山通・京都駅」方向 → 清水道，約 40 分</li><li><em class="w">步行</em>清水道下車沿松原通上坡 10–15 分</li></ul></div></li>
+<li><span class="t">12:00</span><div><h3>清水寺</h3><div class="meta">6:00–18:00・順遊二年坂、三年坂，吃午餐</div><a class="map" href="https://www.google.com/maps/search/?api=1&query=清水寺+京都" target="_blank" rel="noopener">Google 地圖導航 ›</a></div></li>
+<li><span class="t">16:30</span><div><h3>回大阪（二選一）</h3><ul class="go"><li><em>京阪</em>走到祇園四條站約 20 分 → 特急到淀屋橋約 50 分 → 御堂筋線 1 站回梅田</li><li><em>阪急</em>走到京都河原町站約 25 分 → 京都線特急到大阪梅田約 45 分</li></ul></div></li>
+</ul>
+<div class="note"><b>巴士小提醒：</b>京都市巴士後門上車、前門下車刷卡。同一站名往不同方向的站牌在馬路兩側，上車前看清楚方向。</div>
+</div></div></section>
+
+<!-- DAY 5 -->
+<section class="s" aria-label="Day 5 封面">
+<svg class="art" viewBox="0 0 400 700" preserveAspectRatio="xMidYMid slice" aria-hidden="true">
+<defs><linearGradient id="noon" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#3a5a7a"/><stop offset=".5" stop-color="#d9a37a"/><stop offset=".7" stop-color="#f4cf9a"/></linearGradient></defs>
+<rect width="400" height="700" fill="url(#noon)"/>
+<circle cx="200" cy="360" r="60" fill="#fde2b0" opacity=".9"/>
+<rect y="380" width="400" height="320" fill="#2a3a4c"/>
+<g fill="#f4cf9a" opacity=".5"><rect x="140" y="400" width="120" height="3"/><rect x="160" y="420" width="80" height="3"/><rect x="180" y="440" width="40" height="3"/></g>
+<!-- 跑道 -->
+<path d="M120 700 L180 470 H220 L280 700Z" fill="#1c2530"/>
+<g fill="#f6c56b"><rect x="198" y="490" width="4" height="14"/><rect x="198" y="530" width="4" height="20"/><rect x="197" y="590" width="6" height="28"/><rect x="196" y="660" width="8" height="34"/></g>
+<!-- 飛機 -->
+<g transform="translate(210 220) rotate(-18) scale(1.6)" fill="#1e2632"><path d="M0 0 L58 0 Q66 0 66 4 Q66 8 58 8 L0 8 L-6 4Z"/><path d="M22 4 L40 4 L28 -16 L20 -16Z"/><path d="M22 4 L40 4 L28 24 L20 24Z"/><path d="M-4 4 L6 4 L2 -8 L-4 -8Z"/></g>
+</svg>
+<div class="shade"></div>
+<div class="cap"><div class="lab">DAY 5 · 12/15 二</div><h2>帶著聖誕燈光，<br>飛回台北</h2><p>上午最後採買，中午退房前往關西機場。</p></div>
+</section>
+
+<section class="s" aria-label="Day 5 行程"><div class="page"><div class="in">
+<div class="lab">DAY 5 · 12/15 二</div><h2>返程</h2><p class="sub">16:15 的飛機，14:00 前到機場。</p>
+<ul class="tl">
+<li><span class="t">上午</span><div><h3>早餐、整理行李</h3><div class="meta">可以在梅田做最後採買</div></div></li>
+<li><span class="t">12:30</span><div><h3>退房，前往關西機場</h3><ul class="go"><li><em>專車</em>有行李最方便，約 60–70 分</li><li><em>JR</em>大阪站地下月台 21–24 號搭 HARUKA 特急 → 關西空港</li></ul><a class="map" href="https://www.google.com/maps/search/?api=1&query=Kansai+International+Airport" target="_blank" rel="noopener">Google 地圖導航 ›</a></div></li>
+<li><span class="t">14:00</span><div><h3>抵達關西機場辦理登機</h3><div class="meta">國際線建議提前 2 小時</div></div></li>
+<li><span class="t">16:15</span><div><h3>國泰 CX565 出發</h3><div class="meta">18:30 抵達桃園</div></div></li>
+</ul>
+<div class="note"><b>出發前再確認：</b>阪急與梅田藍天大樓聖誕活動今年的日期與時間，以官網公告為準。</div>
+</div></div></section>
+
+<!-- 結尾 -->
+<section class="s hero" aria-label="結尾">
+<svg class="art" viewBox="0 0 400 700" preserveAspectRatio="xMidYMid slice" aria-hidden="true">
+<rect width="400" height="700" fill="#0b0a08"/>
+<g class="tw"><use href="#lt" x="60" y="120"/><use href="#lt" x="140" y="90"/><use href="#lt" x="220" y="130"/><use href="#lt" x="300" y="100"/><use href="#lt" x="350" y="160"/><use href="#lt" x="100" y="200"/><use href="#lt" x="260" y="210"/><use href="#lt" x="180" y="250"/><use href="#lt" x="40" y="280"/><use href="#lt" x="330" y="290"/></g>
+</svg>
+<div class="shade"></div>
+<div class="cap"><div class="lab">SEE YOU IN OSAKA</div><h1>旅途<br>愉快</h1><p>‹ 點左邊回上一張，或回到總覽選擇日期。</p></div>
+</section>
+
+</main>
+
+<nav class="nav"><button id="prev" aria-label="上一張">‹</button><span id="cnt">1 / 13</span><button id="next" aria-label="下一張">›</button></nav>
+
+<script>
+{
+const deck=document.getElementById('deck'),slides=[...deck.children],bar=document.getElementById('bar'),cnt=document.getElementById('cnt');
+bar.innerHTML=slides.map(()=>'<i><b></b></i>').join('');
+const segs=[...bar.querySelectorAll('b')];
+let cur=0;
+const go=i=>{i=Math.max(0,Math.min(slides.length-1,i));deck.scrollTo({left:i*deck.clientWidth,behavior:matchMedia('(prefers-reduced-motion:reduce)').matches?'auto':'smooth'})};
+const upd=()=>{cur=Math.round(deck.scrollLeft/deck.clientWidth);segs.forEach((s,k)=>s.style.width=k<=cur?'100%':'0');cnt.textContent=(cur+1)+' / '+slides.length;if(location.hash!=='#p'+(cur+1))history.replaceState(null,'','#p'+(cur+1))};
+deck.addEventListener('scroll',()=>{clearTimeout(deck._t);deck._t=setTimeout(upd,60)},{passive:true});
+document.getElementById('prev').onclick=()=>go(cur-1);
+document.getElementById('next').onclick=()=>go(cur+1);
+deck.addEventListener('click',e=>{
+  const b=e.target.closest('[data-go]');if(b){go(+b.dataset.go);return}
+  if(e.target.closest('a,button'))return;
+  if(getSelection().toString())return;
+  const x=e.clientX/innerWidth;if(x>.6)go(cur+1);else if(x<.3)go(cur-1);
+});
+addEventListener('keydown',e=>{if(e.key==='ArrowRight')go(cur+1);if(e.key==='ArrowLeft')go(cur-1)});
+addEventListener('resize',()=>deck.scrollTo({left:cur*deck.clientWidth,behavior:'auto'}));
+const m=/^#p(\d+)$/.exec(location.hash);
+if(m){cur=+m[1]-1;requestAnimationFrame(()=>deck.scrollTo({left:cur*deck.clientWidth,behavior:'auto'}))}
+upd();
+}
+</script>
+</body>
+</html>
